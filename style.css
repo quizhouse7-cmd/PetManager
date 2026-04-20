@@ -8,6 +8,50 @@
     --border-radius: 20px;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    --heading-color: #333333;
+    --text-muted: #8c8480;
+    --label-color: #555555;
+    --input-bg: #faf9f7;
+    --input-border: #f0ebe4;
+    --placeholder-color: #c0bcb8;
+    --icon-bg: #fcf9f2;
+    --card-hover-border: #f7ede8;
+    --action-btn-color: #e0dcd9;
+    --muted-icon-color: #a8a09d;
+    --modal-overlay: rgba(0, 0, 0, 0.5);
+    
+    --status-green-bg: #e6f4ea;
+    --status-green-text: #1e8e3e;
+    --status-yellow-bg: #fef7e0;
+    --status-yellow-text: #f29900;
+    --status-red-bg: #fce8e6;
+    --status-red-text: #d93025;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --heading-color: #ffffff;
+    --text-muted: #a0a0a0;
+    --label-color: #cfcfcf;
+    --input-bg: #2d2d2d;
+    --input-border: #444444;
+    --placeholder-color: #888888;
+    --icon-bg: #2a2a2a;
+    --card-hover-border: #444444;
+    --action-btn-color: #666666;
+    --muted-icon-color: #777777;
+    --modal-overlay: rgba(0, 0, 0, 0.7);
+
+    --status-green-bg: rgba(30, 142, 62, 0.2);
+    --status-green-text: #81c995;
+    --status-yellow-bg: rgba(242, 153, 0, 0.2);
+    --status-yellow-text: #fde293;
+    --status-red-bg: rgba(217, 48, 37, 0.2);
+    --status-red-text: #f28b82;
 }
 
 * {
@@ -53,7 +97,22 @@ header h1 i {
 
 header p {
     font-size: 1.2rem;
-    color: #8c8480;
+    color: var(--text-muted);
+}
+
+.data-insurance {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 1.5rem;
+}
+
+.backup-btn {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.95rem;
+    width: auto;
+    border-radius: 10px;
 }
 
 main {
@@ -73,7 +132,7 @@ section {
 h2 {
     margin-bottom: 1.8rem;
     font-size: 1.6rem;
-    color: #333;
+    color: var(--heading-color);
     font-weight: 700;
     position: relative;
     padding-bottom: 0.8rem;
@@ -98,7 +157,7 @@ label {
     display: block;
     margin-bottom: 0.6rem;
     font-weight: 700;
-    color: #555;
+    color: var(--label-color);
     font-size: 0.95rem;
 }
 
@@ -107,12 +166,12 @@ input[type="date"],
 select {
     width: 100%;
     padding: 1rem;
-    border: 2px solid #f0ebe4;
+    border: 2px solid var(--input-border);
     border-radius: 12px;
     font-family: 'Nunito', sans-serif;
     font-size: 1rem;
     color: var(--text-color);
-    background-color: #faf9f7;
+    background-color: var(--input-bg);
     transition: var(--transition);
 }
 
@@ -121,12 +180,12 @@ input[type="date"]:focus,
 select:focus {
     outline: none;
     border-color: var(--secondary-color);
-    background-color: #fff;
+    background-color: var(--card-bg);
     box-shadow: 0 0 0 4px rgba(174, 217, 178, 0.2);
 }
 
 input::placeholder {
-    color: #c0bcb8;
+    color: var(--placeholder-color);
 }
 
 .btn-primary {
@@ -165,27 +224,31 @@ input::placeholder {
 .pet-card {
     background-color: var(--card-bg);
     border: 2px solid transparent;
-    border-radius: var(--border-radius);
+    border-radius: 12px;
     padding: 2rem;
     text-align: center;
     transition: var(--transition);
     position: relative;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     animation: zoomIn 0.5s ease-out backwards;
 }
 
 .pet-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
-    border-color: #f7ede8;
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    border-color: var(--card-hover-border);
+}
+
+.pet-card:active {
+    transform: translateY(-2px) scale(0.98);
 }
 
 .pet-icon {
     width: 80px;
     height: 80px;
     margin: 0 auto 1.5rem;
-    background-color: #fcf9f2;
+    background-color: var(--icon-bg);
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -201,15 +264,24 @@ input::placeholder {
     transform: scale(1.1) rotate(5deg);
 }
 
+.pet-photo {
+    width: calc(100% + 4rem);
+    height: 180px;
+    object-fit: cover;
+    margin: -2rem -2rem 1.5rem -2rem;
+    display: block;
+    border-bottom: 2px solid var(--input-border);
+}
+
 .pet-card h3 {
     font-size: 1.5rem;
     margin-bottom: 0.8rem;
-    color: #333;
+    color: var(--heading-color);
 }
 
 .pet-info {
     font-size: 0.95rem;
-    color: #7a7370;
+    color: var(--text-muted);
     margin-bottom: 0.4rem;
     display: flex;
     justify-content: space-between;
@@ -217,7 +289,7 @@ input::placeholder {
 }
 
 .pet-info strong {
-    color: #555;
+    color: var(--label-color);
 }
 
 .card-actions {
@@ -238,9 +310,9 @@ input::placeholder {
 }
 
 .action-btn {
-    background: #fff;
+    background: var(--card-bg);
     border: none;
-    color: #e0dcd9;
+    color: var(--action-btn-color);
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -339,5 +411,521 @@ input::placeholder {
 
     section {
         padding: 1.8rem;
+    }
+}
+
+/* Header Theme Toggle */
+.header-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.theme-btn {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Bottom Sheet Modal Styles */
+.modal {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-overlay);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    margin: 0 auto;
+    padding: 2.5rem;
+    padding-bottom: 4rem;
+    /* extra padding for bottom */
+    border-radius: 30px 30px 0 0;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal.show .modal-content {
+    transform: translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: var(--muted-icon-color);
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-btn:hover {
+    color: var(--heading-color);
+}
+
+.modal-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+.modal-section {
+    margin-bottom: 2rem;
+    background-color: var(--input-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.modal-section h3 {
+    font-size: 1.2rem;
+    color: var(--label-color);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vaccine-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.vaccine-form input {
+    padding: 0.8rem;
+}
+
+.vaccine-form .btn-primary {
+    padding: 0.8rem 1.2rem;
+}
+
+.vaccine-list {
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.vaccine-item {
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--input-border);
+}
+
+.vaccine-item-name {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.vaccine-item-date {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.delete-vaccine-btn {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    padding: 5px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.delete-vaccine-btn:hover {
+    transform: scale(1.1);
+}
+
+textarea#health-notes {
+    width: 100%;
+    height: 120px;
+    padding: 1rem;
+    border: 2px solid var(--input-border);
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    color: var(--text-color);
+    background-color: var(--card-bg);
+    resize: vertical;
+    transition: var(--transition);
+    margin-bottom: 1rem;
+}
+
+textarea#health-notes:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 4px rgba(174, 217, 178, 0.2);
+}
+
+.view-records-btn {
+    background-color: var(--input-border);
+    color: var(--label-color);
+    border: none;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.view-records-btn:hover {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+/* PetPulse Status Dashboard */
+.petpulse-status {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    border: 1px solid var(--input-border);
+}
+
+[data-theme="dark"] .petpulse-status {
+    background-color: #252525;
+    border-color: #333333;
+}
+
+.stat-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.stat-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.2rem;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    color: var(--label-color);
+    font-weight: 700;
+}
+
+.stat-total { color: var(--primary-color); }
+.stat-uptodate { color: var(--status-green-text); }
+.stat-attention { color: var(--status-red-text); }
+
+@media (max-width: 600px) {
+    .petpulse-status {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .stat-card {
+        padding: 0.8rem;
+        background-color: var(--input-bg);
+        border-radius: 12px;
+    }
+}
+
+/* Health Summary Section */
+.health-summary-bar {
+    background-color: var(--card-bg);
+    border-left: 5px solid var(--status-red-text);
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: fadeInDown 0.5s ease-out;
+}
+
+.health-summary-bar.warning {
+    border-left-color: var(--status-yellow-text);
+}
+
+.notification-icon {
+    font-size: 1.5rem;
+    color: var(--status-red-text);
+}
+
+.health-summary-bar.warning .notification-icon {
+    color: var(--status-yellow-text);
+}
+
+#health-summary-text {
+    font-size: 1.05rem;
+    color: var(--heading-color);
+    font-weight: 600;
+}
+
+/* Pet Status Badge */
+.pet-name-with-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    cursor: help;
+    transition: var(--transition);
+}
+
+.status-badge:hover {
+    transform: scale(1.1);
+}
+
+.status-up-to-date {
+    background-color: var(--status-green-bg);
+    color: var(--status-green-text);
+}
+
+.status-due-soon {
+    background-color: var(--status-yellow-bg);
+    color: var(--status-yellow-text);
+}
+
+.status-overdue {
+    background-color: var(--status-red-bg);
+    color: var(--status-red-text);
+}
+
+/* Adventure Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.gallery-item {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: 1px solid var(--input-border);
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 2;
+    position: relative;
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.9);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.lightbox.show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.lightbox.show img {
+    transform: scale(1);
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-lightbox:hover {
+    color: var(--primary-color);
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #print-container, #print-container * {
+        visibility: visible;
+    }
+
+    #print-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        display: block !important;
+        padding: 1cm;
+        background-color: white !important;
+        color: black !important;
+        z-index: 3000;
+    }
+    
+    .lightbox { display: none !important; }
+
+    .passport-header {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        border-bottom: 2px solid #333;
+        padding-bottom: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .passport-photo {
+        width: 150px;
+        height: 150px;
+        border-radius: 20px;
+        object-fit: cover;
+        border: 1px solid #ccc;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .passport-icon {
+        width: 150px;
+        height: 150px;
+        border-radius: 20px;
+        background-color: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5rem;
+        color: #555;
+        border: 1px solid #ccc;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .passport-details h1 {
+        margin-bottom: 0.5rem;
+        color: #000;
+        font-size: 2.8rem;
+    }
+
+    .passport-details p {
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+        color: #333;
+    }
+
+    .print-section {
+        margin-bottom: 2rem;
+    }
+
+    .print-section h2 {
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+        color: #000;
+        font-size: 1.5rem;
+    }
+
+    .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1.5rem;
+    }
+
+    .print-table th, .print-table td {
+        border: 1px solid #aaa;
+        padding: 12px;
+        text-align: left;
+    }
+
+    .print-table th {
+        background-color: #eee;
+        font-weight: bold;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .print-notes {
+        padding: 1rem;
+        border: 1px dashed #aaa;
+        background-color: #fcfcfc;
+        min-height: 150px;
+        white-space: pre-wrap;
     }
 }

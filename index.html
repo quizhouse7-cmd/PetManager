@@ -10,13 +10,34 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
         integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121212">
+    <link rel="apple-touch-icon" href="icon-192x192.png">
 </head>
 
 <body>
     <div class="container">
+        <div id="health-summary-bar" class="health-summary-bar" style="display: none;">
+            <i class="fas fa-bell notification-icon"></i>
+            <p id="health-summary-text"></p>
+        </div>
         <header>
+            <div class="header-top">
+                <button id="theme-toggle" class="action-btn theme-btn" aria-label="Toggle dark mode"
+                    title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
             <h1><i class="fas fa-paw"></i> Pet Manager</h1>
             <p>Keep track of your furry friends!</p>
+            <div class="data-insurance">
+                <button id="export-data-btn" class="btn-primary backup-btn"><i class="fas fa-file-export"></i> Export
+                    Data</button>
+                <label for="import-data-file" class="btn-primary backup-btn">
+                    <i class="fas fa-file-import"></i> Import Data
+                    <input type="file" id="import-data-file" accept=".json" style="display: none;">
+                </label>
+            </div>
         </header>
 
         <main>
@@ -44,18 +65,94 @@
                         <label for="pet-birthday">Birthday</label>
                         <input type="date" id="pet-birthday" max="" required>
                     </div>
+                    <div class="form-group">
+                        <label for="pet-photo">Photo</label>
+                        <input type="file" id="pet-photo" accept="image/*">
+                    </div>
                     <button type="submit" class="btn-primary" id="submit-btn">Add Pet</button>
                 </form>
             </section>
 
             <section class="pet-list-section">
                 <h2>Your Pets</h2>
+                
+                <!-- PetPulse Status Dashboard -->
+                <div id="petpulse-status" class="petpulse-status">
+                    <div class="stat-card">
+                        <span class="stat-number stat-total" id="stat-total">0</span>
+                        <span class="stat-label">Total Pets</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number stat-uptodate" id="stat-uptodate">0</span>
+                        <span class="stat-label">Up to Date</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number stat-attention" id="stat-attention">0</span>
+                        <span class="stat-label">Attention Needed</span>
+                    </div>
+                </div>
+
                 <div class="pet-grid" id="pet-grid">
                     <!-- Pet cards will be rendered here -->
                 </div>
             </section>
         </main>
     </div>
+    <!-- Medical Modal -->
+    <div id="medical-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal-btn">&times;</span>
+            <h2 id="modal-pet-name">Pet Name</h2>
+
+            <div class="modal-section">
+                <h3>Vaccination Tracker</h3>
+                <div class="vaccine-form">
+                    <input type="text" id="vaccine-name" placeholder="Vaccine Name">
+                    <input type="date" id="vaccine-date">
+                    <button id="add-vaccine-btn" class="btn-primary">Add</button>
+                </div>
+                <ul id="vaccine-list" class="vaccine-list">
+                    <!-- Vaccine items will go here -->
+                </ul>
+            </div>
+
+            <div class="modal-section">
+                <h3>Health Notes</h3>
+                <textarea id="health-notes"
+                    placeholder="Enter general medical info, allergies, or observations..."></textarea>
+                <button id="save-notes-btn" class="btn-primary">Save Notes</button>
+            </div>
+            
+            <div class="modal-section">
+                <h3><i class="fas fa-images"></i> Adventure Gallery</h3>
+                <div class="gallery-upload-wrapper" style="margin-bottom: 1rem;">
+                    <label for="gallery-upload" class="btn-primary" style="display: inline-flex; width: auto; cursor: pointer; padding: 0.6rem 1.2rem; font-size: 0.9rem;">
+                        <i class="fas fa-camera"></i> Upload Photo(s)
+                        <input type="file" id="gallery-upload" accept="image/*" multiple style="display: none;">
+                    </label>
+                </div>
+                <div id="gallery-grid" class="gallery-grid">
+                    <!-- Images go here -->
+                </div>
+            </div>
+
+            <div class="modal-section" style="background: none; text-align: center;">
+                <button id="print-passport-btn" class="btn-primary" style="background-color: var(--secondary-color); color: var(--heading-color); max-width: 300px; margin: 0 auto; box-shadow: none;">
+                    <i class="fas fa-file-pdf"></i> Print / Export Passport
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Print Container -->
+    <div id="print-container" style="display: none;"></div>
+
+    <!-- Lightbox Overlay -->
+    <div id="lightbox-overlay" class="lightbox">
+        <span class="close-lightbox" id="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Full size image">
+    </div>
+
     <script src="script.js"></script>
 </body>
 
